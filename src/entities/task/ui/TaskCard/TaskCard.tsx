@@ -1,16 +1,22 @@
-import { classNames } from 'shared/lib/classNames/classNames';
-import cls from './TaskCard.module.scss'
-import type { Task } from '../../model/types/task';
+import { classNames } from "shared/lib/classNames/classNames";
+import type { Task } from "../../model/types/task";
+import cls from "./TaskCard.module.scss";
 
 export type TaskCardProps = Task;
 
-export const TaskCard: React.FC<TaskCardProps> = (props) => {
-    const { id, title, completed } = props;
-
-    return (
-        <div className={classNames(cls.TaskCard, {}, [])}>
-            <h2>{title}</h2>
-            <p>{completed}</p>
-        </div>
-    )
-}
+export const TaskCard = ({ title, completed }: TaskCardProps) => {
+  return (
+    <div className={classNames(cls.card, {}, [])}>
+      <h2 className={classNames(cls.title, {}, [])}>{title}</h2>
+      <span
+        className={classNames(
+          cls.status,
+          { [cls.done]: completed, [cls.pending]: !completed },
+          [],
+        )}
+      >
+        {completed ? "✓ Выполнено" : "○ В работе"}
+      </span>
+    </div>
+  );
+};

@@ -1,1 +1,2 @@
-export { TaskList } from './ui/TaskList'
+export { TaskList } from "./ui/TaskList";
+export { useTasks, type Filter } from "./model/useTask";
