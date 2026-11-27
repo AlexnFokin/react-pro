@@ -1,9 +1,13 @@
+import './styles/index.css'
+import { TaskPage } from "pages/tasks/ui/TaskPage"
+
 function App() {
 
     return (
-
-        <h1>Hello lesson 1</h1>
-
+        <div>
+            <h1>Hello lesson 1</h1>
+            <TaskPage />
+        </div>
     )
 }
 
