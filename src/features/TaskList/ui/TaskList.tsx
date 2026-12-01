@@ -1,6 +1,16 @@
-import { TaskCard, mockTasks } from "entities/task";
-import { useTasks, type Filter } from "../model/useTask";
-import { FilterButton } from "shared/ui/FilterButton/FilterButton";
+import type { Task } from "entities/task";
+import type { Filter } from "..";
+import { TaskCard } from "entities/task";
+import { classNames } from "shared/lib/classNames/classNames";
+import { FilterButton } from "shared/ui";
+import styles from "./TaskList.module.scss";
+
+export interface TaskListProps {
+  tasks: Task[];
+  activeFilter: Filter;
+  onFilterChange: React.Dispatch<React.SetStateAction<Filter>>;
+  onRemove: (_id: string) => void;
+}
 
 const filters: { value: Filter; label: string }[] = [
   { value: "all", label: "Все" },
@@ -8,70 +18,66 @@ const filters: { value: Filter; label: string }[] = [
   { value: "incomplete", label: "В работе" },
 ];
 
-export const TaskList = () => {
-  const { tasks, filter, setFilter, removeTask } = useTasks(mockTasks);
-
+export const TaskList = ({
+  tasks,
+  activeFilter,
+  onFilterChange,
+  onRemove,
+}: TaskListProps) => {
   return (
-    <div className="flex flex-col gap-4">
-      {/* Кнопки фильтра */}
-      <div className="flex gap-2">
+    <div className={styles.wrapper}>
+      <div className={styles.filters}>
         {filters.map((f) => (
           <FilterButton
             key={f.value}
-            active={filter === f.value}
-            onClick={() => setFilter(f.value)}
+            active={activeFilter === f.value}
+            onClick={() => onFilterChange(f.value)}
+            type="button"
           >
             {f.label}
           </FilterButton>
         ))}
       </div>
 
-      {/* Таблица задач */}
       {tasks.length === 0 ? (
-        <p className="text-gray-500 italic">Задач нет</p>
+        <p className={styles.empty}>Задач нет</p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <div className={styles.listWrapper}>
+          <table className={styles.table}>
+            <thead className={styles.tableHead}>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  ID
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Задача
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Статус
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Действия
-                </th>
+                <th className={styles.tableHeader}>ID</th>
+                <th className={styles.tableHeader}>Задача</th>
+                <th className={styles.tableHeader}>Статус</th>
+                <th className={styles.tableHeader}>Действия</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 bg-white">
+            <tbody>
               {tasks.map((task) => (
-                <tr key={task.id} className="hover:bg-gray-50">
-                  <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-900">
-                    {task.id}
-                  </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-900">
+                <tr key={task.id} className={styles.tableRow}>
+                  <td className={styles.tableCell}>{task.id}</td>
+                  <td className={styles.tableCell}>
                     <TaskCard {...task} />
                   </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-sm">
+                  <td className={styles.tableCell}>
                     <span
-                      className={`inline-flex rounded-full px-2 text-xs font-semibold leading-5 ${
-                        task.completed
-                          ? "bg-green-100 text-green-800"
-                          : "bg-yellow-100 text-yellow-800"
-                      }`}
+                      className={classNames(
+                        styles.badge,
+                        {
+                          [styles.completed]: task.completed,
+                          [styles.pending]: !task.completed,
+                        },
+                        [],
+                      )}
                     >
                       {task.completed ? "Выполнено" : "В работе"}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-right text-sm">
+                  <td className={styles.tableCell}>
                     <button
-                      onClick={() => removeTask(task.id)}
-                      className="rounded-md bg-red-500 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-600"
+                      type="button"
+                      onClick={() => onRemove(task.id)}
+                      className={styles.remove}
                     >
                       Удалить
                     </button>

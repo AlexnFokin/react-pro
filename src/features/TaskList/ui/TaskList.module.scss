@@ -1,7 +1,13 @@
 .wrapper {
-    display: flex;
-    flex-direction: column;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
     gap: 16px;
+
 }
 
 .filters {
@@ -9,33 +15,140 @@
     gap: 8px;
 }
 
-.list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+.listWrapper {
 
-.row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+    overflow-x:
+        auto;
 
-.remove {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 6px;
-    background: #ef4444;
-    color: #fff;
-    cursor: pointer;
-    font-size: 14px;
-}
+    border-radius:
+        8px;
 
-.remove:hover {
-    background: #dc2626;
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 1px 2px rgba(0,
+            0, 0,
+            0.05);
+
 }
 
 .empty {
     color: #6b7280;
     font-style: italic;
+}
+
+.table {
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+.tableHead {
+    background-color: #f9fafb;
+}
+
+.tableHeader {
+
+    padding:
+        12px 24px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+
+    text-transform:
+        uppercase;
+    letter-spacing:
+        0.05em;
+    color:
+        #6b7280;
+
+    &:last-child {
+        text-align: right;
+    }
+
+}
+
+.tableRow {
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    &:hover {
+        background-color:
+            #f9fafb;
+    }
+
+}
+
+.tableCell {
+
+    padding:
+        16px 24px;
+    font-size: 14px;
+    color: #111827;
+    white-space: nowrap;
+
+    &:last-child {
+        text-align: right;
+    }
+
+}
+
+.badge {
+
+    display:
+        inline-flex;
+    border-radius:
+        4px;
+    padding:
+        4px 8px;
+
+    font-size:
+        12px;
+    font-weight:
+        600;
+    line-height:
+        1.5;
+
+    &.completed {
+        background-color:
+            #dcfce7;
+        color:
+            #166534;
+    }
+
+    &.pending {
+        background-color:
+            #fef9c3;
+        color:
+            #854d0e;
+    }
+
+}
+
+.remove {
+
+    border: none;
+    border-radius:
+        6px;
+    padding:
+        6px 12px;
+    font-size: 14px;
+
+    font-weight:
+        500;
+    color:
+        #fff;
+    background-color:
+        #ef4444;
+    cursor:
+        pointer;
+
+    transition:
+        background-color 0.15s ease;
+
+    &:hover {
+        background-color:
+            #dc2626;
+    }
+
 }

@@ -1,21 +1,20 @@
 import { classNames } from "shared/lib/classNames/classNames";
 import cls from "./FilterButton.module.scss";
 
-interface FilterButtonProps {
+interface FilterButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
 }
 
 export const FilterButton = ({
   active,
-  onClick,
+  className,
   children,
+  ...rest
 }: FilterButtonProps) => {
   return (
     <button
-      onClick={onClick}
-      className={classNames(cls.button, { [cls.active]: active }, [])}
+      {...rest}
+      className={classNames(cls.button, { [cls.active]: active }, [className])}
     >
       {children}
     </button>

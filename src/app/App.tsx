@@ -1,4 +1,3 @@
-import "./styles/index.css";
 import { TaskPage } from "pages/tasks/ui/TaskPage";
 
 function App() {
