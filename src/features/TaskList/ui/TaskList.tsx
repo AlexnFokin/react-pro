@@ -1,7 +1,7 @@
 import type { Task } from "entities/task";
 import type { Filter } from "..";
 import { TaskCard } from "entities/task";
-import { classNames } from "shared/lib/classNames/classNames";
+import { classNames } from "shared/lib/classNames";
 import { FilterButton } from "shared/ui";
 import styles from "./TaskList.module.scss";
 
