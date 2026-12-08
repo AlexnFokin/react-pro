@@ -55,7 +55,7 @@ export default [
         { type: "features", pattern: "src/features/*" },
         { type: "widgets", pattern: "src/widgets/*" },
         { type: "pages", pattern: "src/pages/*" },
-        { type: "app", pattern: "src/app/*" },
+        { type: "app", pattern: "src/app", mode: "full" },
       ],
     },
     rules: {
@@ -96,6 +96,23 @@ export default [
             {
               from: { element: { type: "shared" } },
               allow: { to: { element: { type: "shared" } } },
+            },
+            {
+              from: { element: { type: "app" } },
+              allow: {
+                to: {
+                  element: {
+                    types: [
+                      "app",
+                      "pages",
+                      "widgets",
+                      "features",
+                      "entities",
+                      "shared",
+                    ],
+                  },
+                },
+              },
             },
           ],
         },
