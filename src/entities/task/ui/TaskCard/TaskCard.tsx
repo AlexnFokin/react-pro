@@ -7,22 +7,22 @@ import { log } from "shared/lib/logger";
 export type TaskCardProps = Task;
 
 export const TaskCard = memo(({ title, completed }: TaskCardProps) => {
-    //
-    log("TaskCard render:", title);
-    return (
-        <div className={classNames(cls.card, {}, [])}>
-            <h2 className={classNames(cls.title, {}, [])}>{title}</h2>
-            <span
-                className={classNames(
-                    cls.status,
-                    { [cls.done]: completed, [cls.pending]: !completed },
-                    [],
-                )}
-            >
-                {completed ? "✓ Выполнено" : "○ В работе"}
-            </span>
-        </div>
-    );
+  //
+  log("TaskCard render:", title);
+  return (
+    <div className={classNames(cls.card, {}, [])}>
+      <h2 className={classNames(cls.title, {}, [])}>{title}</h2>
+      <span
+        className={classNames(
+          cls.status,
+          { [cls.done]: completed, [cls.pending]: !completed },
+          [],
+        )}
+      >
+        {completed ? "✓ Выполнено" : "○ В работе"}
+      </span>
+    </div>
+  );
 });
 
 TaskCard.displayName = "TaskCard";

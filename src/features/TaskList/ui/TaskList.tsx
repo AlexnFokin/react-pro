@@ -4,12 +4,15 @@ import { TaskCard } from "entities/task";
 import { classNames } from "shared/lib/classNames";
 import { FilterButton } from "shared/ui";
 import styles from "./TaskList.module.scss";
+import { TaskListSkeleton } from "./TaskListSkeleton/TaskListSkeleton";
 
 export interface TaskListProps {
   tasks: Task[];
   activeFilter: Filter;
   onFilterChange: React.Dispatch<React.SetStateAction<Filter>>;
-  onRemove: (_id: string) => void;
+  onRemove: (_id: number) => void;
+  isReady?: boolean;
+  isError?: boolean;
 }
 
 const filters: { value: Filter; label: string }[] = [
@@ -23,6 +26,8 @@ export const TaskList = ({
   activeFilter,
   onFilterChange,
   onRemove,
+  isReady,
+  isError,
 }: TaskListProps) => {
   return (
     <div className={styles.wrapper}>
@@ -39,7 +44,11 @@ export const TaskList = ({
         ))}
       </div>
 
-      {tasks.length === 0 ? (
+      {!isReady && !isError ? (
+        <TaskListSkeleton rows={5} />
+      ) : isError ? (
+        <p className={styles.empty}>Не удалось загрузить задачи</p>
+      ) : tasks.length === 0 ? (
         <p className={styles.empty}>Задач нет</p>
       ) : (
         <div className={styles.listWrapper}>

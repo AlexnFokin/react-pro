@@ -1,8 +1,8 @@
 import { TaskList, useTasks } from "features/TaskList";
-import { mockTasks } from "entities/task";
 
 export function TaskWidget() {
-  const { tasks, filter, setFilter, removeTask } = useTasks(mockTasks);
+  const { tasks, filter, setFilter, removeTask, isReady, isError } = useTasks();
+
   return (
     <section>
       <h2>Список задач</h2>
@@ -11,6 +11,8 @@ export function TaskWidget() {
         activeFilter={filter}
         onFilterChange={setFilter}
         onRemove={removeTask}
+        isReady={isReady}
+        isError={isError}
       />
     </section>
   );
