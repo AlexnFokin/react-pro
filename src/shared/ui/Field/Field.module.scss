@@ -1,0 +1,15 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 13px;
+}
