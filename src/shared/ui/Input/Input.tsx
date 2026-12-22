@@ -1,7 +1,7 @@
 import { classNames } from "shared/lib/classNames";
 import cls from "./Input.module.scss";
 
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends React.ComponentProps<"input"> {
     invalid?: boolean;
 }
 
