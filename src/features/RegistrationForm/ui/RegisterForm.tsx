@@ -27,7 +27,6 @@ export function RegisterForm() {
     });
 
     const onSubmit = (data: RegisterFormData) => {
-        console.log("Регистрация:", data);
         alert("Форма отправлена. Данные в консоли.");
     };
 
