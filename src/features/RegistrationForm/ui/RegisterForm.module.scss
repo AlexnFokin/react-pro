@@ -1,0 +1,41 @@
+.socials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.socialsLegend {
+    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.socialsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.socialRow {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.socialField {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.socialError {
+    color: #dc2626;
+    font-size: 13px;
+}

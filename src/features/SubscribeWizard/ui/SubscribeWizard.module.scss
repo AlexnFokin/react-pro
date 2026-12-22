@@ -1,0 +1,71 @@
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.step,
+.stepActive,
+.stepDone {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.step {
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+.stepActive {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.stepDone {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.stepLine {
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.confirmText {
+    margin: 0;
+    font-size: 14px;
+}
+
+.errorBox {
+    min-height: 18px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.successCard {
+    padding: 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 420px;
+}
