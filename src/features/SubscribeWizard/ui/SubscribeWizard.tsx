@@ -3,7 +3,7 @@ import { Form } from "shared/ui";
 import { EmailStep } from "./EmailStep";
 import { ConfirmStep } from "./ConfirmStep";
 import styles from "./SubscribeWizard.module.scss";
-import { validateEmail } from "../model/validateEmail";
+import { validateEmail } from "shared/lib/validation";
 
 type State = { message?: string; success?: boolean };
 

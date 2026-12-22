@@ -26,8 +26,8 @@ export function RegisterForm() {
         name: "socials",
     });
 
-    const onSubmit = (data: RegisterFormData) => {
-        alert("Форма отправлена. Данные в консоли.");
+    const onSubmit = () => {
+        alert("Форма отправлена.");
     };
 
     return (
