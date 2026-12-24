@@ -10,8 +10,10 @@ export function FocusTracker() {
     const secondId = useId();
 
     const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
-        // relatedTarget есть только при реальном переходе фокуса с другого элемента
-        if (!event.relatedTarget) return;
+        // считаем только переходы между двумя полями пары, а не с кнопки/ссылки
+        const isPairField = (target: EventTarget | null) =>
+            target === firstRef.current || target === secondRef.current;
+        if (!isPairField(event.relatedTarget)) return;
         switchCountRef.current += 1;
         console.log(`Переходов фокуса между полями: ${switchCountRef.current}`);
     };
