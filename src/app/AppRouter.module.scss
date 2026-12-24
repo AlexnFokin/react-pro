@@ -1,0 +1,13 @@
+.navWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logoutBtn {
+    margin-right: 16px;
+    flex-shrink: 0;
+}
